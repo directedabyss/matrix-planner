@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.justinkihano.MatrixPlanner</string>
+<key>CFBundleExecutable</key><string>Planner</string>
+<key>CFBundleName</key><string>Matrix Planner</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>1.0</string>
+<key>LSMinimumSystemVersion</key><string>26.0</string>
+<key>CFBundleIconFile</key><string>Planner.icns</string>
+<key>NSMicrophoneUsageDescription</key><string>Transcribe your spoken plans on device when you tap the microphone.</string>
+<key>NSSpeechRecognitionUsageDescription</key><string>Turn your spoken brain dump into editable text on this Mac.</string>
+<key>NSCalendarsFullAccessUsageDescription</key><string>Display upcoming events and check for scheduling conflicts. Matrix Planner only reads calendar entries.</string>
+<key>NSRemindersFullAccessUsageDescription</key><string>Display incomplete reminders in your local inbox. Matrix Planner only reads reminders.</string>
+</dict></plist>

@@ -1,3 +1,4 @@
+if(sessionStorage.getItem('matrix.community.returnSettings')){sessionStorage.removeItem('matrix.community.returnSettings');page='Me'}
 rain()
 render()
 refreshFeeds()

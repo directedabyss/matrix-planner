@@ -2,7 +2,7 @@ let drag=null,backup=null
 const layout=()=>db.layout||['planner','voice','progress',...db.order,'review']
 function layoutOrder(order){
  db.layout=order
- db.order=order.filter(k=>names.includes(k))
+ db.order=order.filter(k=>names.includes(k)||custom(k))
 }
 function shift(list,from,to){
  let copy=[...list]
@@ -58,11 +58,11 @@ function reschedule(id,from,date,hour){
  time=hour==='-1'?'':'T'+pad(hour)+':'+(time.slice(4)||'00')
  }
  let datetime=date+time
- if(from===date&&it.datetime.slice(10)===time)return false
+ if(from===date&&it.datetime.slice(10)===time||blocked(it,from))return false
  if(it.recurrence){
   let done=it.done?.[from]
   ;(it.exceptions??=[]).push(from)
-  db.items.push({type:it.type,title:it.title,module:it.module,confidence:it.confidence,datetime,recurrence:'',done:{once:!!done}})
+  db.items.push({...it,uid:uid(),exceptions:[],datetime,recurrence:'',done:{once:!!done}})
  }else it.datetime=datetime
  return true
 }
@@ -130,7 +130,7 @@ function scrollDrag(){
 document.addEventListener('pointerdown',e=>{
  if(e.button!==0||drag||dialog.open)return
  let src=e.target.closest('[data-group]')
- if(!src||e.target.closest('textarea,input,select')||e.target.closest('button')&&e.target.closest('button')!==src||e.pointerType==='touch'&&!e.target.closest('.grip,.event'))return
+ if(!src||e.target.closest('textarea,input,select,.dial,.stretch')||e.target.closest('button')&&e.target.closest('button')!==src||e.pointerType==='touch'&&!e.target.closest('.grip,.event'))return
  drag={src,x:e.clientX,y:e.clientY,id:e.pointerId}
 })
 document.addEventListener('pointermove',e=>{

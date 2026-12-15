@@ -1,5 +1,6 @@
-/Exchange/
 /build/
-/checks/build.log
-/check.tmp
+/Exchange/
+/checks/
 .DS_Store
+xcuserdata/
+*.xcuserstate
